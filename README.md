@@ -1,6 +1,6 @@
 # WASH PARK TATAOUINE — Social Links Hub
 
-Static bilingual (**FR / AR RTL**) links page for **WASH PARK TATAOUINE** with a layered HTML5 canvas snow animation.
+Static **French** links page for **WASH PARK TATAOUINE** with an always-on layered HTML5 canvas snow animation.
 
 ## Links
 - **WhatsApp**
