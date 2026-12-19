@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WASH PARK TATAOUINE — Liens Officiels</title>
+    <meta
+      name="description"
+      content="WASH PARK TATAOUINE — Retrouvez WhatsApp, Facebook, Instagram, l'itinéraire et le site officiel de la 1ère station de lavage auto en libre-service 24h/24 à Tataouine."
+    />
+    <meta name="theme-color" content="#05061f" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="WASH PARK TATAOUINE — Liens Officiels" />
+    <meta
+      property="og:description"
+      content="WhatsApp, Facebook, Instagram et site officiel — Station de lavage auto libre-service 24h/24 • 7j/7 à Hay El Mahrajen, Tataouine."
+    />
+    <meta property="og:url" content="https://washpark-tataouine.vercel.app/" />
+
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Atmospheric Background Layers -->
+    <div class="bg-stage" aria-hidden="true">
+      <div class="bg-photo"></div>
+      <div class="bg-aurora">
+        <span class="orb orb--blue"></span>
+        <span class="orb orb--frost"></span>
+        <span class="orb orb--gold"></span>
+      </div>
+      <div class="bg-grid"></div>
+      <div class="bg-vignette"></div>
+    </div>
+
+    <!-- Animated Snowfall Canvas -->
+    <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+    <!-- Main Centered Hub -->
+    <div class="viewport-wrap">
+      <header class="topbar">
+        <div class="status-pill" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span data-i18n="status">OUVERT 24H/24 • 7J/7</span>
+        </div>
+
+        <div class="topbar-actions">
+          <button
+            type="button"
+            id="snow-toggle"
+            class="icon-pill is-active"
+            aria-pressed="true"
+            title="Activer ou désactiver la neige"
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2v20M2 12h20" />
+              <path d="m4.93 4.93 14.14 14.14M19.07 4.93 4.93 19.07" />
+              <path d="m9 4 3 3 3-3M9 20l3-3 3 3M4 9l3 3-3 3M20 9l-3 3 3 3" />
+            </svg>
+            <span data-i18n="snowLabel">Neige</span>
+          </button>
+
+          <button
+            type="button"
+            id="lang-toggle"
+            class="icon-pill"
+            aria-label="Switch language to Arabic"
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M2 12h20" />
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+            <span id="lang-label">العربية</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="hub">
+        <!-- Ambient Mascot Companion (Desktop floats beside card, mobile sits softly inside badge) -->
+        <div class="mascot-companion" aria-hidden="true">
+          <img
+            src="assets/mascotte.webp"
+            alt=""
+            width="230"
+            height="250"
+            loading="eager"
+          />
+          <div class="mascot-tag" data-i18n="mascotBadge">Dès 1 DT • +30% Bonus</div>
+        </div>
+
+        <!-- Hero Brand Profile Card -->
+        <section class="hero-card reveal" aria-labelledby="brand-title">
+          <!-- Subtle frosted snow crest along top edge -->
+          <svg class="snow-cap" viewBox="0 0 500 28" preserveAspectRatio="none" aria-hidden="true">
+            <path
+              d="M0 10 C42 2, 74 18, 118 11 C158 4, 196 19, 248 9 C298 0, 344 17, 396 8 C438 1, 472 13, 500 7 L500 0 L0 0 Z"
+              fill="url(#snowCapGrad)"
+            />
+            <defs>
+              <linearGradient id="snowCapGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="rgba(255,255,255,0.88)" />
+                <stop offset="65%" stop-color="rgba(219,240,255,0.45)" />
+                <stop offset="100%" stop-color="rgba(219,240,255,0)" />
+              </linearGradient>
+            </defs>
+          </svg>
+
+          <div class="brand-visual">
+            <div class="logo-ring" id="logo-tilt">
+              <div class="logo-ring-inner">
+                <img
+                  src="assets/logo-circle-dark.jpg"
+                  alt="Logo WASH PARK TATAOUINE"
+                  width="112"
+                  height="112"
+                />
+              </div>
+              <span class="sparkle s1" aria-hidden="true"></span>
+              <span class="sparkle s2" aria-hidden="true"></span>
+              <span class="sparkle s3" aria-hidden="true"></span>
+            </div>
+
+            <img
+              class="mascot-mobile"
+              src="assets/mascotte.webp"
+              alt="Mascotte Wash Park Tataouine"
+              width="78"
+              height="84"
+            />
+          </div>
+
+          <p class="eyebrow" data-i18n="eyebrow">Réseaux officiels &amp; accès rapide</p>
+
+          <h1 id="brand-title" class="brand-title">
+            <span>WASH</span> <span class="brand-accent">PARK</span>
+            <span class="brand-city">TATAOUINE</span>
+          </h1>
+
+          <button
+            type="button"
+            id="copy-handle"
+            class="social-name-pill"
+            title="Copier le nom sur les réseaux sociaux"
+          >
+            <svg class="verified-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" fill="#ffd400" />
+              <path d="m8 12.4 2.7 2.7L16.3 9.5" fill="none" stroke="#05061f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="social-name-text">WASH PARK TATAOUINE</span>
+            <svg class="copy-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+            </svg>
+          </button>
+
+          <p class="tagline" data-i18n="tagline">
+            La 1ère station de lavage auto en libre-service à Tataouine. Lavez quand vous voulez, comme vous voulez.
+          </p>
+
+          <ul class="stats-row" aria-label="Points forts">
+            <li class="stat-chip">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+              </svg>
+              <span data-i18n="stat1">4 Pistes HP</span>
+            </li>
+            <li class="stat-chip">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.64 5.64l2.12 2.12m8.48 8.48 2.12 2.12m0-12.72-2.12 2.12M7.76 16.24l-2.12 2.12" />
+              </svg>
+              <span data-i18n="stat2">4 Aspirateurs</span>
+            </li>
+            <li class="stat-chip stat-chip--gold">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
+              </svg>
+              <span data-i18n="stat3">Dès 1 DT</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Primary Links Stack: WhatsApp, Facebook, Instagram, Website -->
+        <nav class="links-stack" aria-label="Liens principaux">
+          <!-- 1. WhatsApp -->
+          <a
+            id="link-whatsapp"
+            class="link-card link-card--whatsapp reveal"
+            href="https://wa.me/?text=Bonjour%20Wash%20Park%20Tataouine%2C%20je%20souhaite%20avoir%20des%20informations."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="link-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .08 5.38.08 11.98c0 2.11.55 4.17 1.6 5.99L0 24l6.2-1.62a11.94 11.94 0 0 0 5.86 1.5h.01c6.6 0 11.98-5.38 11.98-11.98 0-3.2-1.25-6.21-3.53-8.42ZM12.06 21.86h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.22-3.68.96.98-3.59-.24-.37a9.86 9.86 0 0 1-1.52-5.28c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.88-9.92 9.88Zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z" />
+              </svg>
+            </span>
+            <span class="link-copy">
+              <span class="link-title-row">
+                <strong data-i18n="waTitle">WhatsApp</strong>
+                <span class="mini-badge mini-badge--green" data-i18n="waBadge">Direct</span>
+              </span>
+              <small data-i18n="waSub">Message rapide &amp; renseignements station</small>
+            </span>
+            <span class="link-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
+            </span>
+          </a>
+
+          <!-- 2. Facebook -->
+          <a
+            id="link-facebook"
+            class="link-card link-card--facebook reveal"
+            href="#facebook"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="link-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+                <path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.79-4.7 4.53-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.95.93-1.95 1.89v2.26h3.32l-.53 3.49h-2.8V24C19.61 23.09 24 18.1 24 12.07Z" />
+              </svg>
+            </span>
+            <span class="link-copy">
+              <span class="link-title-row">
+                <strong data-i18n="fbTitle">Facebook</strong>
+              </span>
+              <small data-i18n="fbSub">WASH PARK TATAOUINE • Actus &amp; offres</small>
+            </span>
+            <span class="link-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
+            </span>
+          </a>
+
+          <!-- 3. Instagram -->
+          <a
+            id="link-instagram"
+            class="link-card link-card--instagram reveal"
+            href="#instagram"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="link-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+                <path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.43.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.43.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.72 3.72 0 0 1-1.38-.9 3.72 3.72 0 0 1-.9-1.38c-.16-.43-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.43-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07ZM12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.88 5.88 0 0 0-2.13 1.38A5.88 5.88 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.8.72 1.47 1.38 2.13a5.88 5.88 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56 1.28.06 1.69.07 4.95.07s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.88 5.88 0 0 0 2.13-1.38 5.88 5.88 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.88 5.88 0 0 0-1.38-2.13A5.88 5.88 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32Zm0 10.16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88Z" />
+              </svg>
+            </span>
+            <span class="link-copy">
+              <span class="link-title-row">
+                <strong data-i18n="igTitle">Instagram</strong>
+              </span>
+              <small data-i18n="igSub">WASH PARK TATAOUINE • Photos &amp; reels</small>
+            </span>
+            <span class="link-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
+            </span>
+          </a>
+
+          <!-- 4. Website -->
+          <a
+            id="link-website"
+            class="link-card link-card--website reveal"
+            href="https://washpark-tataouine.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="link-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M2 12h20" />
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+              </svg>
+            </span>
+            <span class="link-copy">
+              <span class="link-title-row">
+                <strong data-i18n="webTitle">Site Web Officiel</strong>
+                <span class="mini-badge mini-badge--gold" data-i18n="webBadge">Officiel</span>
+              </span>
+              <small>washpark-tataouine.vercel.app</small>
+            </span>
+            <span class="link-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 17 17 7M7 7h10v10" />
+              </svg>
+            </span>
+          </a>
+        </nav>
+
+        <!-- Secondary Utility Actions -->
+        <div class="utility-row reveal">
+          <a
+            id="link-maps"
+            class="utility-pill"
+            href="https://www.google.com/maps/search/?api=1&query=32.9297,10.4518"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <span data-i18n="mapsLabel">Itinéraire Maps</span>
+          </a>
+
+          <button type="button" id="btn-share" class="utility-pill">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98" />
+            </svg>
+            <span data-i18n="shareLabel">Partager la page</span>
+          </button>
+        </div>
+
+        <!-- Footer -->
+        <footer class="site-footer reveal">
+          <p class="footer-location">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <span data-i18n="address">Hay El Mahrajen, à côté de Khalfa — Tataouine, Tunisie</span>
+          </p>
+          <p class="footer-copy" data-i18n="copyright">© 2026 WASH PARK TATAOUINE • Tous droits réservés</p>
+        </footer>
+      </main>
+    </div>
+
+    <!-- Modal shown only if a social link URL has not yet been configured in app.js -->
+    <dialog id="setup-modal" class="glass-modal" aria-labelledby="modal-title">
+      <div class="modal-inner">
+        <button type="button" id="modal-close" class="modal-close" aria-label="Fermer">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+
+        <div id="modal-badge" class="modal-badge" aria-hidden="true"></div>
+        <h2 id="modal-title">Page à relier</h2>
+        <p id="modal-desc" class="modal-desc"></p>
+
+        <div class="modal-handle-box">
+          <span class="modal-handle-label" data-i18n="modalHandleLabel">Nom sur les réseaux</span>
+          <strong>WASH PARK TATAOUINE</strong>
+        </div>
+
+        <div class="modal-actions">
+          <a id="modal-search-link" class="modal-btn modal-btn--primary" href="#" target="_blank" rel="noopener noreferrer">
+            Rechercher sur la plateforme
+          </a>
+          <button type="button" id="modal-copy-btn" class="modal-btn modal-btn--ghost">
+            Copier le nom
+          </button>
+        </div>
+
+        <p class="modal-hint">
+          <code>app.js</code> → <code>SITE_CONFIG.<span id="modal-config-key">facebookUrl</span></code>
+        </p>
+      </div>
+    </dialog>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
