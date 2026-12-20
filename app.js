@@ -10,7 +10,7 @@ const SITE_CONFIG = {
   // Official social media URLs
   facebookUrl: 'https://www.facebook.com/profile.php?id=61597961121549',
   instagramUrl: 'https://www.instagram.com/washparktataouine',
-  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=32.9297,10.4518',
+  mapsUrl: 'https://maps.app.goo.gl/55EvfXsfUhXUpdRD6?g_st=ic',
 };
 
 const TAGLINE =
