@@ -16,9 +16,9 @@ Edit `SITE_CONFIG` at the top of `app.js`:
 const SITE_CONFIG = {
   socialName: 'WASH PARK TATAOUINE',
   websiteUrl: 'https://washpark-tataouine.vercel.app/',
-  whatsappNumber: '', // e.g. '216XXXXXXXX'
-  facebookUrl: '',    // e.g. 'https://www.facebook.com/yourpage'
-  instagramUrl: '',   // e.g. 'https://www.instagram.com/yourprofile'
+  whatsappNumber: '21626267501',
+  facebookUrl: 'https://www.facebook.com/profile.php?id=61597961121549',
+  instagramUrl: 'https://www.instagram.com/washparktataouine',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=32.9297,10.4518',
 };
 ```

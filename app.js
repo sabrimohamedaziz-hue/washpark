@@ -5,12 +5,11 @@ const SITE_CONFIG = {
   socialName: 'WASH PARK TATAOUINE',
   websiteUrl: 'https://washpark-tataouine.vercel.app/',
   // Example: "21698123456" (country code 216 + number, digits only, no "+" or spaces)
-  whatsappNumber: '',
+  whatsappNumber: '21626267501',
   whatsappMessage: 'Bonjour Wash Park Tataouine, je souhaite avoir des informations.',
-  // Paste full URLs when ready, e.g. "https://www.facebook.com/yourpage"
-  facebookUrl: '',
-  // Paste full URLs when ready, e.g. "https://www.instagram.com/yourprofile"
-  instagramUrl: '',
+  // Official social media URLs
+  facebookUrl: 'https://www.facebook.com/profile.php?id=61597961121549',
+  instagramUrl: 'https://www.instagram.com/washparktataouine',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=32.9297,10.4518',
 };
 
