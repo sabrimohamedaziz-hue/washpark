@@ -19,7 +19,7 @@ const SITE_CONFIG = {
   whatsappNumber: '21626267501',
   facebookUrl: 'https://www.facebook.com/profile.php?id=61597961121549',
   instagramUrl: 'https://www.instagram.com/washparktataouine',
-  mapsUrl: 'https://maps.app.goo.gl/55EvfXsfUhXUpdRD6?g_st=ic',
+  mapsUrl: 'https://maps.app.goo.gl/6iRdDa8XZKHfrUQTA',
 };
 ```
 
